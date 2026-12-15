@@ -130,6 +130,21 @@
       .link-row small{display:block;color:var(--muted);font-size:13px;margin-top:1px;line-height:1.4}
       .link-row .arrow{margin-left:auto;color:var(--muted);font-weight:900}
 
+      /* Affiliate card */
+      .affiliate-card{
+        display:flex;align-items:center;gap:14px;text-decoration:none;
+        background:var(--green);color:#fff;border-radius:var(--radius);
+        padding:18px 20px;min-height:72px;box-shadow:var(--shadow);
+      }
+      .affiliate-card .ic{
+        width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+        background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+      }
+      .affiliate-card .ic svg{width:22px;height:22px}
+      .affiliate-card b{display:block;font-size:17px;line-height:1.25}
+      .affiliate-card small{display:block;color:rgba(255,255,255,.85);font-size:13.5px;margin-top:3px;line-height:1.45}
+      .affiliate-card .arrow{margin-left:auto;font-weight:900;font-size:18px}
+
       footer{text-align:center;margin-top:28px;color:var(--muted);font-size:13px;line-height:1.7}
       footer strong{color:var(--ink)}
       .copy-btn{
@@ -173,6 +188,15 @@
       </div>
 
       <section class="books" id="books" aria-label="Lista de e-books"></section>
+
+      <div class="section-label">
+        <h2>Para afiliados</h2><span></span>
+      </div>
+      <a class="affiliate-card" href="https://kaverno.github.io/afiliados/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span><b>Seja afiliado — 50% de comissão</b><small>Divulgue os três e-books e ganhe comissão em cada venda pela Hotmart</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
 
       <div class="section-label">
         <h2>Páginas dos livros</h2><span></span>
