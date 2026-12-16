@@ -116,7 +116,8 @@
         font-weight:900;font-size:15px;padding:13px 14px;border-radius:14px;min-height:52px;border:1px solid transparent;
       }
       .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
-      .btn svg{width:18px;height:18px}
+      .btn-free{background:var(--amber);color:var(--amber-ink);font-size:17px;min-height:58px}
+      .btn svg{width:18px;height:18px;flex:0 0 auto}
 
       /* Other links */
       .links{display:grid;gap:10px}
@@ -240,7 +241,8 @@
       */
       var BOOKS = [
         {
-          badge: "Lançamento",
+          badge: "Presente de Natal",
+          cta: "Baixe grátis",
           title: "Salmouras & Marinadas",
           subtitle: "O segredo das carnes suculentas",
           desc: "Nada de tempero no improviso: proporções padronizadas, tempos por tipo de carne e temperaturas internas para repetir o mesmo resultado suculento em toda ceia, almoço de domingo ou churrasco.",
@@ -287,6 +289,11 @@
         article.className = "book";
         var points = b.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("");
         var badge = b.badge ? '<span class="tag hot">' + esc(b.badge) + '</span>' : "";
+        var action = b.cta
+          ? '<a class="btn btn-free" href="' + esc(b.landing) + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>' +
+            esc(b.cta) + '</a>'
+          : '<a class="btn btn-ghost" href="' + esc(b.landing) + '" target="_blank" rel="noopener">Ver detalhes</a>';
         article.innerHTML =
           '<div class="book-body">' +
             '<div class="tags">' + badge + '<span class="tag">E-book em PDF</span><span class="tag">Acesso imediato</span></div>' +
@@ -295,9 +302,7 @@
             '<p class="desc">' + esc(b.desc) + '</p>' +
             '<ul class="points">' + points + '</ul>' +
           '</div>' +
-          '<div class="actions">' +
-            '<a class="btn btn-ghost" href="' + esc(b.landing) + '" target="_blank" rel="noopener">Ver detalhes</a>' +
-          '</div>';
+          '<div class="actions">' + action + '</div>';
         container.appendChild(article);
       });
 
